@@ -252,6 +252,14 @@ wheels = [
 ]
 
 [[package]]
+name = "clean-names"
+version = "0.3.0"
+source = { git = "https://github.com/appeler/clean-names?rev=fc03e74d4af254c47ab3136ea7361771d3a33213#fc03e74d4af254c47ab3136ea7361771d3a33213" }
+dependencies = [
+    { name = "nameparser" },
+]
+
+[[package]]
 name = "click"
 version = "8.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2056,6 +2064,7 @@ name = "search-names"
 version = "0.7.0"
 source = { editable = "." }
 dependencies = [
+    { name = "clean-names" },
     { name = "nameparser" },
     { name = "numpy" },
     { name = "pandas" },
@@ -2101,6 +2110,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
+    { name = "clean-names", git = "https://github.com/appeler/clean-names?rev=fc03e74d4af254c47ab3136ea7361771d3a33213" },
     { name = "nameparser", specifier = ">=3.0.1,<4" },
     { name = "numpy", specifier = ">=2.1.0" },
     { name = "pandas", specifier = ">=3.0.0" },

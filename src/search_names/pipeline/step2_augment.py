@@ -3,6 +3,8 @@
 import csv
 from pathlib import Path
 
+from clean_names import DEFAULT_HYPOCORISMS
+
 DEFAULT_OUTPUT = "augmented_clean_names.csv"
 DEFAULT_NAME_LOOKUP = "FirstName"
 DEFAULT_PREFIX_LOOKUP = "seat"
@@ -57,10 +59,24 @@ def augment_names(
     output_file: str | Path = DEFAULT_OUTPUT,
     prefix_file: str | Path | None = None,
     nickname_file: str | Path | None = None,
+    *,
+    use_default_nicknames: bool = False,
 ) -> int:
-    """Write a copy of the input with deterministic prefix/nickname columns."""
+    """Write a copy of the input with deterministic prefix/nickname columns.
+
+    When ``nickname_file`` is ``None`` and ``use_default_nicknames=True``,
+    uses the shared hypocorism table from ``clean_names.DEFAULT_HYPOCORISMS``.
+    """
     prefixes = load_prefixes(prefix_file, prefix_column)
-    nicknames = load_nick_names(nickname_file)
+    if nickname_file is not None:
+        nicknames = load_nick_names(nickname_file)
+    elif use_default_nicknames:
+        nicknames = {
+            canonical.casefold(): ";".join(n.casefold() for n in nicks)
+            for canonical, nicks in DEFAULT_HYPOCORISMS.canonical_to_nicknames.items()
+        }
+    else:
+        nicknames = {}
 
     with Path(input_file).open(encoding="utf-8", newline="") as input_stream:
         reader = csv.DictReader(input_stream)

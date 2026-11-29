@@ -6,8 +6,10 @@
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://appeler.github.io/search-names/)
 
 `search-names` prepares lists of personal names and searches them in CSV text
-corpora. Its four-stage workflow cleans names, adds aliases and titles, creates
-search patterns, and runs deterministic exact or fuzzy matching.
+corpora. Its four-stage workflow cleans names (delegating pre-parse hygiene,
+deterministic parsing, and shared hypocorisms to
+[appeler/clean-names](https://github.com/appeler/clean-names)), adds aliases and
+titles, creates search patterns, and runs deterministic exact or fuzzy matching.
 
 Name matching is approximate record linkage, not identity verification. Common
 names, aliases, OCR errors, and incomplete source data can create false matches

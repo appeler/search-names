@@ -24,6 +24,7 @@ classifiers = [
 ]
 keywords = ["search", "names", "text", "corpus", "pattern", "ner", "nlp", "entity-recognition", "entity-linking", "fuzzy-matching"]
 dependencies = [
+    "clean-names>=0.3.0",
     # Each nameparser major so far has removed API this package called.
     "nameparser>=3.0.1,<4",
     "python-Levenshtein>=0.27.1",
@@ -46,6 +47,10 @@ Issues = "https://github.com/appeler/search-names/issues"
 
 [project.scripts]
 search-names = "search_names.cli:main_cli"
+
+# Remove once clean-names==0.3.0 is published on PyPI.
+[tool.uv.sources]
+clean-names = { git = "https://github.com/appeler/clean-names", rev = "fc03e74d4af254c47ab3136ea7361771d3a33213" }
 
 
 [tool.pytest.ini_options]
