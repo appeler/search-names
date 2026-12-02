@@ -162,3 +162,15 @@ def test_labeled_relatives_keep_namesakes_distinct(tmp_path: Path, mode: str) ->
         ("JOHN", "Smith", "son of", "Adam"),
         ("JOHN", "Smith", "son of", "Peter"),
     ]
+
+
+def test_parser_key_error_preserves_the_missing_field(tmp_path: Path) -> None:
+    input_file = _write_names(tmp_path / "names.csv", ["John Smith"])
+    with (
+        patch(
+            "search_names.pipeline.step1_clean.NameParser.parse",
+            side_effect=KeyError("model field"),
+        ),
+        pytest.raises(KeyError, match="model field"),
+    ):
+        clean_names(input_file, tmp_path / "out.csv", parser_type="auto")

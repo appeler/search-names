@@ -135,6 +135,7 @@ def clean_names(
 
     Raises:
         ValueError: If the name column is missing or parser_type is unknown.
+        KeyError: If the parser encounters a missing field in its own input.
     """
     backend: str | ParserBackend = (
         "nameparser" if parser_type == "nameparser" else _SearchParser(parser_type)
@@ -148,8 +149,9 @@ def clean_names(
             parser=backend,
         )
     except KeyError as exc:
-        if exc.args != (f"Column {name_column!r} not found in {Path(input_file)}",):
-            raise
+        with Path(input_file).open(encoding="utf-8-sig", newline="") as stream:
+            if name_column in (csv.DictReader(stream).fieldnames or []):
+                raise
         raise ValueError(f"input file is missing name column: {name_column}") from exc
 
     with Path(output_file).open(encoding="utf-8", newline="") as stream:
