@@ -48,10 +48,6 @@ Issues = "https://github.com/appeler/search-names/issues"
 [project.scripts]
 search-names = "search_names.cli:main_cli"
 
-# Use the release wheel until the first PyPI upload is available.
-[tool.uv.sources]
-nom-de-broom = { url = "https://github.com/appeler/nom-de-broom/releases/download/v0.3.0/nom_de_broom-0.3.0-py3-none-any.whl" }
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = "test_*.py"
