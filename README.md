@@ -19,6 +19,8 @@ consequential decisions or to infer protected or sensitive traits.
 
 ## Installation
 
+Requires Python 3.13 or later.
+
 ```bash
 pip install search-names
 ```

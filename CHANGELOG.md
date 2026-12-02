@@ -1,9 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [0.8.0] - 2026-12-01
 
 - Use Nom de Broom for CSV cleaning across parser modes. The output preserves
-  labeled relatives in separate columns and retains namesakes with different
+  labeled relatives in the `Relation` and `Relative` columns and retains namesakes with different
   named relatives.
 - Pass `use_default_nicknames=True` to `augment_names` to use the bundled
   nickname list. An explicit nickname file takes precedence.
