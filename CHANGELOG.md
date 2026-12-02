@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Use Nom de Broom for CSV cleaning across parser modes. The output preserves
+  labeled relatives in separate columns and retains namesakes with different
+  named relatives.
+- Pass `use_default_nicknames=True` to `augment_names` to use the bundled
+  nickname list. An explicit nickname file takes precedence.
+- Requires Python 3.13 or later.
+
 ## [0.7.0] - 2026-11-13
 
 ### Added

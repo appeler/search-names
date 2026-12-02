@@ -40,7 +40,7 @@ def test_augment_names_replaces_colliding_output_columns(tmp_path: Path) -> None
     assert row["nick_names"] == ""
 
 
-def test_augment_names_uses_shared_clean_names_hypocorisms(tmp_path: Path) -> None:
+def test_augment_names_uses_shared_nicknames(tmp_path: Path) -> None:
     input_file = tmp_path / "input.csv"
     output_file = tmp_path / "output.csv"
     input_file.write_text("seat,FirstName\nA,Robert\nA,Elizabeth\n", encoding="utf-8")
@@ -49,5 +49,5 @@ def test_augment_names_uses_shared_clean_names_hypocorisms(tmp_path: Path) -> No
 
     with output_file.open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    assert rows[0]["nick_names"] == "bob;bobby;rob"
-    assert rows[1]["nick_names"] == "betsy;liz"
+    assert {"bob", "bobby", "rob"} <= set(rows[0]["nick_names"].split(";"))
+    assert {"betsy", "liz"} <= set(rows[1]["nick_names"].split(";"))

@@ -24,7 +24,7 @@ classifiers = [
 ]
 keywords = ["search", "names", "text", "corpus", "pattern", "ner", "nlp", "entity-recognition", "entity-linking", "fuzzy-matching"]
 dependencies = [
-    "clean-names>=0.3.0",
+    "nom-de-broom>=0.3.0",
     # Each nameparser major so far has removed API this package called.
     "nameparser>=3.0.1,<4",
     "python-Levenshtein>=0.27.1",
@@ -48,10 +48,9 @@ Issues = "https://github.com/appeler/search-names/issues"
 [project.scripts]
 search-names = "search_names.cli:main_cli"
 
-# Remove once clean-names==0.3.0 is published on PyPI.
+# Use the release wheel until the first PyPI upload is available.
 [tool.uv.sources]
-clean-names = { git = "https://github.com/appeler/clean-names", rev = "fc03e74d4af254c47ab3136ea7361771d3a33213" }
-
+nom-de-broom = { url = "https://github.com/appeler/nom-de-broom/releases/download/v0.3.0/nom_de_broom-0.3.0-py3-none-any.whl" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

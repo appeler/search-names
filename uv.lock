@@ -252,14 +252,6 @@ wheels = [
 ]
 
 [[package]]
-name = "clean-names"
-version = "0.3.0"
-source = { git = "https://github.com/appeler/clean-names?rev=fc03e74d4af254c47ab3136ea7361771d3a33213#fc03e74d4af254c47ab3136ea7361771d3a33213" }
-dependencies = [
-    { name = "nameparser" },
-]
-
-[[package]]
 name = "click"
 version = "8.5.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1032,6 +1024,26 @@ sdist = { url = "https://files.pythonhosted.org/packages/9a/8e/105de02c1322cfada
 wheels = [
     { url = "https://files.pythonhosted.org/packages/54/c8/12811c9b48fde162bb72b6f2e78fada9a247a09d7bb5be2050a5d099c77b/nodeenv-1.11.0-py2.py3-none-any.whl", hash = "sha256:edaa16e6c14d7cf395d75d4bbd5a26390f4dc06501a33b4e76282b02cc688a25", size = 34277, upload-time = "2026-09-26T11:29:19.933Z" },
 ]
+
+[[package]]
+name = "nom-de-broom"
+version = "0.3.0"
+source = { url = "https://github.com/appeler/nom-de-broom/releases/download/v0.3.0/nom_de_broom-0.3.0-py3-none-any.whl" }
+dependencies = [
+    { name = "nameparser" },
+]
+wheels = [
+    { url = "https://github.com/appeler/nom-de-broom/releases/download/v0.3.0/nom_de_broom-0.3.0-py3-none-any.whl", hash = "sha256:10535359b2384698826f9691dcbb5844fbf4c70e91d81c4bda3233bcb253ee30" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "batchlane", marker = "extra == 'llm'" },
+    { name = "nameparser", specifier = ">=3.0" },
+    { name = "pandas", marker = "extra == 'ml'" },
+    { name = "parsernaam", marker = "extra == 'ml'" },
+]
+provides-extras = ["llm", "ml"]
 
 [[package]]
 name = "numpy"
@@ -2064,8 +2076,8 @@ name = "search-names"
 version = "0.7.0"
 source = { editable = "." }
 dependencies = [
-    { name = "clean-names" },
     { name = "nameparser" },
+    { name = "nom-de-broom" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "parsernaam" },
@@ -2110,8 +2122,8 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "clean-names", git = "https://github.com/appeler/clean-names?rev=fc03e74d4af254c47ab3136ea7361771d3a33213" },
     { name = "nameparser", specifier = ">=3.0.1,<4" },
+    { name = "nom-de-broom", url = "https://github.com/appeler/nom-de-broom/releases/download/v0.3.0/nom_de_broom-0.3.0-py3-none-any.whl" },
     { name = "numpy", specifier = ">=2.1.0" },
     { name = "pandas", specifier = ">=3.0.0" },
     { name = "parsernaam", specifier = ">=0.3.0" },

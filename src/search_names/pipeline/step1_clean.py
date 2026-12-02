@@ -1,34 +1,20 @@
 """Normalize a CSV column of personal names into explicit components.
 
 Delegates deterministic name hygiene, parsing, and deduplication to
-``appeler/clean-names`` while preserving ``search-names``'s ``parser_type``
+``Nom de Broom`` while preserving ``search-names``'s ``parser_type``
 interface for ``parsernaam`` and ``auto`` modes.
 """
 
 import csv
-import re
+from collections.abc import Sequence
 from pathlib import Path
 
-from clean_names import process_name_list
-from clean_names.hygiene import normalize_raw_name
-from clean_names.parsers.base import (
-    ROMAN_NUMERALS,
-    standardize_middle,
-    standardize_suffix,
-)
+from nom_de_broom import CleanedName, HygieneResult, ParserBackend, clean_csv
+from nom_de_broom.parsers.base import ROMAN_NUMERALS, build_cleaned_name
 
 from ..enhanced_name_parser import NameParser, ParsedName, ParserType
 
 DEFAULT_OUTPUT = "clean_names.csv"
-OUTPUT_COLUMNS = (
-    "uniqid",
-    "FirstName",
-    "MiddleInitial/Name",
-    "LastName",
-    "RomanNumeral",
-    "Title",
-    "Suffix",
-)
 _GENERATION_WORDS = frozenset({"JR", "SR"}) | ROMAN_NUMERALS
 _COURTESY_TITLES = frozenset({"MR", "MS", "MRS"})
 
@@ -37,7 +23,9 @@ def _bare(word: str) -> str:
     return word.rstrip(".").upper()
 
 
-def _components(parsed: ParsedName, parser: NameParser) -> dict[str, str]:
+def _components(
+    parsed: ParsedName, parser: NameParser, item: HygieneResult
+) -> CleanedName:
     comma_parts = [part.strip() for part in (parsed.suffix or "").split(",")]
     if len(comma_parts) >= 2 and not parsed.last_name:
         parsed = parser.parse_with_nameparser(
@@ -90,14 +78,37 @@ def _components(parsed: ParsedName, parser: NameParser) -> dict[str, str]:
         first_name = f"{title.casefold()} {first_name}".strip()
         title = ""
 
-    return {
-        "FirstName": first_name.upper(),
-        "MiddleInitial/Name": standardize_middle(" ".join(middle_parts)).upper(),
-        "LastName": last_name,
-        "RomanNumeral": roman_numeral.upper(),
-        "Title": title.upper(),
-        "Suffix": standardize_suffix(", ".join(suffix_parts)).upper(),
-    }
+    return build_cleaned_name(
+        first=first_name,
+        middle=" ".join(middle_parts),
+        last=last_name,
+        roman_numeral=roman_numeral,
+        title=title,
+        suffix=", ".join(suffix_parts),
+        hygiene=item,
+        parser_used=parsed.parser_used,
+        model_score=parsed.model_score,
+    )
+
+
+class _SearchParser:
+    """Use search-names' existing model selection within the shared CSV cleaner."""
+
+    def __init__(self, parser_type: ParserType) -> None:
+        self.name = parser_type
+        self.parser = NameParser(parser_type=parser_type)
+
+    def parse_one(self, hygiene: HygieneResult) -> CleanedName:
+        return self.parse_batch([hygiene])[0]
+
+    def parse_batch(self, items: Sequence[HygieneResult]) -> list[CleanedName]:
+        parsed = self.parser.parse([item.cleaned for item in items])
+        return [
+            build_cleaned_name(first="", middle="", last=item.cleaned, hygiene=item)
+            if item.last_only
+            else _components(result, self.parser, item)
+            for result, item in zip(parsed, items, strict=True)
+        ]
 
 
 def clean_names(
@@ -115,7 +126,7 @@ def clean_names(
         name_column: Column that holds the names.
         keep_duplicates: Keep names whose components repeat an earlier row.
         parser_type: Which parser splits a name into first and last name.
-            "nameparser" delegates directly to ``clean_names.process_name_list``.
+            "nameparser" delegates directly to ``nom_de_broom.clean_csv``.
             "parsernaam" asks a model which order each name is written in.
             "auto" asks the model only for names with a common Indian name word.
 
@@ -125,68 +136,21 @@ def clean_names(
     Raises:
         ValueError: If the name column is missing or parser_type is unknown.
     """
-    if parser_type == "nameparser":
-        try:
-            raw_records = process_name_list(
-                infile=input_file,
-                outfile=output_file,
-                col=name_column,
-                include_all=keep_duplicates,
-                parser="nameparser",
-            )
-        except KeyError as exc:
-            raise ValueError(
-                f"input file is missing name column: {name_column}"
-            ) from exc
-        return [{k: str(v) for k, v in row.items()} for row in raw_records]
-
-    parser = NameParser(parser_type=parser_type)
-    input_path = Path(input_file)
-    output_path = Path(output_file)
-    records: list[dict[str, str]] = []
-    seen_names: set[tuple[str, str, str, str]] = set()
-
-    with input_path.open(encoding="utf-8-sig", newline="") as input_stream:
-        reader = csv.DictReader(input_stream)
-        if name_column not in (reader.fieldnames or []):
-            raise ValueError(f"input file is missing name column: {name_column}")
-        source_columns = [
-            column
-            for column in (reader.fieldnames or [])
-            if column not in OUTPUT_COLUMNS
-        ]
-
-        entries = [
-            (source_row, raw_name)
-            for source_row in reader
-            for raw_name in re.split(r"[&/]", source_row[name_column])
-        ]
-
-    hygiene_inputs = [
-        (normalize_raw_name(raw_name, split_joint=False)[0].cleaned or raw_name)
-        for _, raw_name in entries
-    ]
-    parsed_names = parser.parse(hygiene_inputs)
-    for (source_row, _), parsed in zip(entries, parsed_names, strict=True):
-        components = _components(parsed, parser)
-        identity = (
-            components["FirstName"],
-            components["MiddleInitial/Name"],
-            components["LastName"],
-            components["RomanNumeral"],
+    backend: str | ParserBackend = (
+        "nameparser" if parser_type == "nameparser" else _SearchParser(parser_type)
+    )
+    try:
+        clean_csv(
+            input_file,
+            output_file,
+            col=name_column,
+            include_all=keep_duplicates,
+            parser=backend,
         )
-        if not keep_duplicates and identity in seen_names:
-            continue
-        seen_names.add(identity)
-        record = {column: source_row[column] for column in source_columns}
-        record.update(components)
-        record["uniqid"] = str(len(records) + 1)
-        records.append(record)
+    except KeyError as exc:
+        if exc.args != (f"Column {name_column!r} not found in {Path(input_file)}",):
+            raise
+        raise ValueError(f"input file is missing name column: {name_column}") from exc
 
-    with output_path.open("w", encoding="utf-8", newline="") as output_stream:
-        writer = csv.DictWriter(
-            output_stream, fieldnames=[*source_columns, *OUTPUT_COLUMNS]
-        )
-        writer.writeheader()
-        writer.writerows(records)
-    return records
+    with Path(output_file).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
