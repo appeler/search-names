@@ -136,3 +136,41 @@ def test_clean_names_places_suffixes_and_titles(
         record["Title"],
         record["Suffix"],
     ) == expected
+
+
+@pytest.mark.parametrize("mode", ["nameparser", "auto", "parsernaam"])
+def test_labeled_relatives_keep_namesakes_distinct(tmp_path: Path, mode: str) -> None:
+    input_file = _write_names(
+        tmp_path / "input.csv",
+        ["John Smith S/O Adam", "John Smith S/O Peter", "John Smith S/O Adam", "N/A"],
+    )
+    with patch(
+        "search_names.enhanced_name_parser.parse_with_parsernaam_model",
+        return_value=pd.DataFrame(
+            {
+                "parsed_name": [
+                    {"name": "John Smith", "type": "first_last", "prob": 0.99}
+                ]
+            }
+        ),
+    ):
+        rows = clean_names(input_file, tmp_path / "output.csv", parser_type=mode)
+
+    assert [
+        (r["FirstName"], r["LastName"], r["Relation"], r["Relative"]) for r in rows
+    ] == [
+        ("JOHN", "Smith", "son of", "Adam"),
+        ("JOHN", "Smith", "son of", "Peter"),
+    ]
+
+
+def test_parser_key_error_preserves_the_missing_field(tmp_path: Path) -> None:
+    input_file = _write_names(tmp_path / "names.csv", ["John Smith"])
+    with (
+        patch(
+            "search_names.pipeline.step1_clean.NameParser.parse",
+            side_effect=KeyError("model field"),
+        ),
+        pytest.raises(KeyError, match="model field"),
+    ):
+        clean_names(input_file, tmp_path / "out.csv", parser_type="auto")

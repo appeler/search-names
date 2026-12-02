@@ -1026,6 +1026,18 @@ wheels = [
 ]
 
 [[package]]
+name = "nom-de-broom"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nameparser" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/25/41/f6acd23dcbf09126fd5be3763348a327d4cc6aef111d05e90a4ecd81c0af/nom_de_broom-0.3.0.tar.gz", hash = "sha256:bb7116dee406fe9a0bd2d16b7a0ef34b1562c718de14d18ad973845a6dc1d908", size = 29914, upload-time = "2026-12-02T05:20:51.616Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c7/c4/df76fbe8d10edc92f612a1137bf4f175516867cece78aa21c74bb1bb6aff/nom_de_broom-0.3.0-py3-none-any.whl", hash = "sha256:10535359b2384698826f9691dcbb5844fbf4c70e91d81c4bda3233bcb253ee30", size = 34122, upload-time = "2026-12-02T05:20:50.512Z" },
+]
+
+[[package]]
 name = "numpy"
 version = "2.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -2057,6 +2069,7 @@ version = "0.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "nameparser" },
+    { name = "nom-de-broom" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "parsernaam" },
@@ -2102,6 +2115,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "nameparser", specifier = ">=3.0.1,<4" },
+    { name = "nom-de-broom", specifier = ">=0.3.0" },
     { name = "numpy", specifier = ">=2.1.0" },
     { name = "pandas", specifier = ">=3.0.0" },
     { name = "parsernaam", specifier = ">=0.3.0" },

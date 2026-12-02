@@ -38,3 +38,16 @@ def test_augment_names_replaces_colliding_output_columns(tmp_path: Path) -> None
         row = next(csv.DictReader(stream))
     assert row["prefixes"] == ""
     assert row["nick_names"] == ""
+
+
+def test_augment_names_uses_shared_nicknames(tmp_path: Path) -> None:
+    input_file = tmp_path / "input.csv"
+    output_file = tmp_path / "output.csv"
+    input_file.write_text("seat,FirstName\nA,Robert\nA,Elizabeth\n", encoding="utf-8")
+
+    augment_names(input_file, output_file=output_file, use_default_nicknames=True)
+
+    with output_file.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert {"bob", "bobby", "rob"} <= set(rows[0]["nick_names"].split(";"))
+    assert {"betsy", "liz"} <= set(rows[1]["nick_names"].split(";"))

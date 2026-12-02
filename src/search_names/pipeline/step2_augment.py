@@ -3,6 +3,8 @@
 import csv
 from pathlib import Path
 
+from nom_de_broom import get_nicknames
+
 DEFAULT_OUTPUT = "augmented_clean_names.csv"
 DEFAULT_NAME_LOOKUP = "FirstName"
 DEFAULT_PREFIX_LOOKUP = "seat"
@@ -57,8 +59,14 @@ def augment_names(
     output_file: str | Path = DEFAULT_OUTPUT,
     prefix_file: str | Path | None = None,
     nickname_file: str | Path | None = None,
+    *,
+    use_default_nicknames: bool = False,
 ) -> int:
-    """Write a copy of the input with deterministic prefix/nickname columns."""
+    """Write a copy of the input with deterministic prefix/nickname columns.
+
+    When ``nickname_file`` is ``None`` and ``use_default_nicknames=True``,
+    uses the shared hypocorism table from ``nom_de_broom.get_nicknames``.
+    """
     prefixes = load_prefixes(prefix_file, prefix_column)
     nicknames = load_nick_names(nickname_file)
 
@@ -78,7 +86,13 @@ def augment_names(
         for source_row in reader:
             row = {column: source_row[column] for column in source_columns}
             row["prefixes"] = prefixes.get(source_row[prefix_column], "")
-            row["nick_names"] = nicknames.get(source_row[name_column].casefold(), "")
+            first_name = source_row[name_column]
+            if use_default_nicknames and nickname_file is None:
+                row["nick_names"] = ";".join(
+                    n.casefold() for n in get_nicknames(first_name)
+                )
+            else:
+                row["nick_names"] = nicknames.get(first_name.casefold(), "")
             rows.append(row)
 
     with Path(output_file).open("w", encoding="utf-8", newline="") as output_stream:
