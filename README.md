@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/search-names.svg)](https://pypi.org/project/search-names/)
 [![Python](https://img.shields.io/pypi/pyversions/search-names.svg)](https://pypi.org/project/search-names/)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://appeler.github.io/search-names/)
+[![PyPI downloads](https://api.pepy.tech/badge/search-names)](https://pepy.tech/projects/search-names)
 
 `search-names` prepares lists of personal names and searches them in CSV text
 corpora. It cleans names, adds aliases and titles, builds search patterns, and
@@ -214,6 +215,20 @@ uv build
 The [API documentation](https://appeler.github.io/search-names/) is generated
 from this README and the package docstrings, so usage and reference material do
 not drift into separate hand-maintained copies.
+
+<!-- adjacent:start -->
+
+## 🔗 Adjacent Repositories
+
+- [appeler/nom-de-broom](https://github.com/appeler/nom-de-broom) — Deduplicate and parse list of \`dirty names'
+- [appeler/naampy](https://github.com/appeler/naampy) — Infer Sociodemographic Characteristics from Names Using Indian Electoral Rolls
+- [appeler/pranaam](https://github.com/appeler/pranaam) — pranaam: predict religion based on name
+- [appeler/parsernaam](https://github.com/appeler/parsernaam) — AI name parsing. Predict first or last name using a DL model.
+- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Canonical package for name-based race and ethnicity estimates using Census, voter-file, and Wikipedia/Wikidata models.
+
+_Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
+
+<!-- adjacent:end -->
 
 ## License
 
