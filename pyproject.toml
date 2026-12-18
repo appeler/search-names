@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "search-names"
 version = "0.8.0"
-description = "Prepare personal names and search CSV text corpora"
+description = "Find people's names in large text corpora in Python: clean names, add aliases, and run exact or fuzzy search"
 authors = [
     {name = "Suriyan Laohaprapanon", email = "suriyant@gmail.com"},
     {name = "Gaurav Sood"}
@@ -20,7 +20,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    "Topic :: Utilities"
+    "Topic :: Utilities",
+    "Intended Audience :: Science/Research",
+    "Topic :: Text Processing :: Indexing"
 ]
 keywords = ["search", "names", "text", "corpus", "pattern", "ner", "nlp", "entity-recognition", "entity-linking", "fuzzy-matching"]
 dependencies = [
@@ -44,6 +46,7 @@ Homepage = "https://github.com/appeler/search-names"
 Documentation = "https://appeler.github.io/search-names/"
 Repository = "https://github.com/appeler/search-names"
 Issues = "https://github.com/appeler/search-names/issues"
+Changelog = "https://github.com/appeler/search-names/blob/master/CHANGELOG.md"
 
 [project.scripts]
 search-names = "search_names.cli:main_cli"
