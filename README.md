@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 # search names: find people’s names across text corpora
+<!-- py-canon:title:end -->
 
 [![CI](https://github.com/appeler/search-names/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/search-names/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/search-names.svg)](https://pypi.org/project/search-names/)
