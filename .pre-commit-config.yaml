@@ -20,3 +20,19 @@ repos:
       # Run the formatter
       - id: ruff-format
         types_or: [python, pyi, jupyter]
+  # Links within the repo, offline: relative paths, images and #anchors.
+  # Web links are the weekly link-check workflow's job; a commit hook that
+  # waits on the network fails for reasons that have nothing to do with the
+  # commit. Exclusions live in lychee.toml, which lychee reads by itself.
+  #
+  # Pinned to the commit that fixes the hook in linked git worktrees
+  # (lycheeverse/lychee#2292), which no release carries yet. Off a release tag
+  # the hook cannot tell which lychee to install, hence LYCHEE_VERSION. Go back
+  # to `rev: lychee-v<version>` and drop that argument at the next release.
+  - repo: https://github.com/lycheeverse/lychee
+    rev: 81cb43e138041299105cdeb84c70e66a137fa1bf
+    hooks:
+      - id: lychee
+        args:
+          [LYCHEE_VERSION=0.24.2, --offline, --include-fragments, --no-progress]
+        types_or: [markdown, rst, html]
