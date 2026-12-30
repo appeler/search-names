@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Results from `search_names` get ordinary file permissions. They were readable
+  only by their owner. A run that fails partway leaves its finished rows in
+  `<output>.partial`.
+
 ## [0.8.0] - 2026-12-01
 
 - Use Nom de Broom for CSV cleaning across parser modes. The output preserves

@@ -3,7 +3,6 @@
 import csv
 import gzip
 import multiprocessing as mp
-import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, TextIO
@@ -163,52 +162,38 @@ def search_names(
 
     total_rows = 0
     total_matches = 0
-    temporary_path: Path | None = None
-    try:
-        with tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            newline="",
-            dir=output_path.parent,
-            prefix=f".{output_path.name}.",
-            suffix=".tmp",
-            delete=False,
-        ) as output_stream:
-            temporary_path = Path(output_stream.name)
-            writer = csv.writer(output_stream)
-            writer.writerow(output_header)
+    # A failed run leaves the last complete output alone and its own rows here.
+    partial_path = output_path.with_name(output_path.name + ".partial")
+    with partial_path.open("w", encoding="utf-8", newline="") as output_stream:
+        writer = csv.writer(output_stream)
+        writer.writerow(output_header)
 
-            if processes == 1:
-                _initialize_worker(names, rules)
-                result_chunks = map(_search_chunk, payloads)
-                pool = None
-            else:
-                pool = mp.get_context("spawn").Pool(
-                    processes,
-                    initializer=_initialize_worker,
-                    initargs=(names, rules),
-                )
-                result_chunks = pool.imap(_search_chunk, payloads)
+        if processes == 1:
+            _initialize_worker(names, rules)
+            result_chunks = map(_search_chunk, payloads)
+            pool = None
+        else:
+            pool = mp.get_context("spawn").Pool(
+                processes,
+                initializer=_initialize_worker,
+                initargs=(names, rules),
+            )
+            result_chunks = pool.imap(_search_chunk, payloads)
 
-            try:
-                for result_rows in result_chunks:
-                    writer.writerows(result_rows)
-                    total_rows += len(result_rows)
-                    total_matches += sum(int(row[-1]) for row in result_rows)
-            except BaseException:
-                if pool is not None:
-                    pool.terminate()
-                    pool.join()
-                raise
-            else:
-                if pool is not None:
-                    pool.close()
-                    pool.join()
-
-        temporary_path.replace(output_path)
-    except BaseException:
-        if temporary_path is not None:
-            temporary_path.unlink(missing_ok=True)
-        raise
+        try:
+            for result_rows in result_chunks:
+                writer.writerows(result_rows)
+                total_rows += len(result_rows)
+                total_matches += sum(int(row[-1]) for row in result_rows)
+        except BaseException:
+            if pool is not None:
+                pool.terminate()
+                pool.join()
+            raise
+        else:
+            if pool is not None:
+                pool.close()
+                pool.join()
+    partial_path.replace(output_path)
 
     return {"total_rows": total_rows, "total_matches": total_matches}
