@@ -1,10 +1,13 @@
 """Tests for safe split and merge file operations."""
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from search_names import merge_results, split_text_corpus
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_merge_preflights_every_schema_before_writing(tmp_path: Path) -> None:

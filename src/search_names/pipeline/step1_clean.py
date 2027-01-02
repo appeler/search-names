@@ -6,13 +6,16 @@ interface for ``parsernaam`` and ``auto`` modes.
 """
 
 import csv
-from collections.abc import Sequence
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from nom_de_broom import CleanedName, HygieneResult, ParserBackend, clean_csv
 from nom_de_broom.parsers.base import ROMAN_NUMERALS, build_cleaned_name
 
 from ..enhanced_name_parser import NameParser, ParsedName, ParserType
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 DEFAULT_OUTPUT = "clean_names.csv"
 _GENERATION_WORDS = frozenset({"JR", "SR"}) | ROMAN_NUMERALS

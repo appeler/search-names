@@ -1,10 +1,13 @@
 """Tests for search-pattern preprocessing."""
 
 import csv
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from search_names import preprocess
 from search_names.pipeline.step3_preprocess import load_drop_patterns
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_preprocess_excludes_requested_patterns(tmp_path: Path) -> None:
