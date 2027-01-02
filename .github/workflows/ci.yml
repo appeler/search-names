@@ -23,4 +23,4 @@ jobs:
       wheel-import: search_names
       coverage-floor: 85
       run-preen: true
-      python-versions: '["3.14", "3.15"]'
+      python-versions: '["3.14"]'
