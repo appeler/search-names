@@ -2005,7 +2005,7 @@ requires-dist = [
     { name = "nameparser", specifier = ">=3.0.1,<4" },
     { name = "nom-de-broom", specifier = ">=0.3.0" },
     { name = "numpy", specifier = ">=2.3.3" },
-    { name = "pandas", specifier = ">=3.0.0" },
+    { name = "pandas", specifier = ">=3.1.2" },
     { name = "parsernaam", specifier = ">=0.6.0" },
     { name = "pydantic", specifier = ">=2.12.0" },
     { name = "python-levenshtein", specifier = ">=0.27.3" },
