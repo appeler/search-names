@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "search-names"
-version = "0.8.0"
+version = "0.9.0"
 description = "Find people's names in large text corpora in Python: clean names, add aliases, and run exact or fuzzy search"
 authors = [
     {name = "Suriyan Laohaprapanon", email = "suriyant@gmail.com"},
