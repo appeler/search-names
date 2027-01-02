@@ -89,11 +89,9 @@ def _iter_chunks(
 _WORKER_ENGINE: SearchEngine | None = None
 
 
-def _initialize_worker(
-    names: list[tuple[str, str]], fuzzy_rules: list[FuzzyRule]
-) -> None:
+def _initialize_worker(engine: SearchEngine) -> None:
     global _WORKER_ENGINE
-    _WORKER_ENGINE = SearchEngine(names, fuzzy_rules)
+    _WORKER_ENGINE = engine
 
 
 def _search_chunk(
@@ -158,7 +156,8 @@ def search_names(
             f"corpus file is missing columns: {', '.join(sorted(missing))}"
         )
 
-    rules = fuzzy_rules or []
+    # A failing pool initializer would restart workers with the same bad inputs.
+    engine = SearchEngine(names, fuzzy_rules)
     chunks = _iter_chunks(corpus_path, chunk_size)
     payloads = ((chunk, text_column, input_columns, max_results) for chunk in chunks)
 
@@ -171,14 +170,14 @@ def search_names(
         writer.writerow(output_header)
 
         if processes == 1:
-            _initialize_worker(names, rules)
+            _initialize_worker(engine)
             result_chunks = map(_search_chunk, payloads)
             pool = None
         else:
             pool = mp.get_context("spawn").Pool(
                 processes,
                 initializer=_initialize_worker,
-                initargs=(names, rules),
+                initargs=(engine,),
             )
             result_chunks = pool.imap(_search_chunk, payloads)
 

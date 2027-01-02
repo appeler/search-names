@@ -12,6 +12,7 @@
   only by their owner. A run that fails partway leaves its finished rows in
   `<output>.partial`. Move that file before retrying. The search refuses to
   overwrite an existing partial file, even if it is the input corpus.
+  Invalid names or fuzzy rules fail before creating a partial file.
 
 ## [0.8.0] - 2026-12-01
 
