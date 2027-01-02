@@ -53,6 +53,10 @@ stats = search_names(
 print(stats)
 ```
 
+A failed run leaves completed rows in `matches.csv.partial` and keeps the
+previous `matches.csv` intact. Move the partial file before retrying. The
+search raises `FileExistsError` if the partial path is already in use.
+
 Fuzzy rules are `(minimum name length, maximum edit distance)` pairs. Later
 rules take precedence for longer names:
 

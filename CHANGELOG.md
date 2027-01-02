@@ -2,9 +2,17 @@
 
 ## Unreleased
 
+## [0.9.0] - 2027-01-02
+
+- Require Python 3.14 or later. Users of earlier Python versions can stay on 0.8.0.
+- Require python-Levenshtein 0.27.3, NumPy 2.3.3, pandas 3.1.2 and spaCy 3.8.16 or later.
+- Require parsernaam 0.6.0 or later to parse single names on Apple Silicon with PyTorch 2.16.
+
 - Results from `search_names` get ordinary file permissions. They were readable
   only by their owner. A run that fails partway leaves its finished rows in
-  `<output>.partial`.
+  `<output>.partial`. Move that file before retrying. The search refuses to
+  overwrite an existing partial file, even if it is the input corpus.
+  Invalid names or fuzzy rules fail before creating a partial file.
 
 ## [0.8.0] - 2026-12-01
 
