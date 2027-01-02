@@ -2012,7 +2012,7 @@ requires-dist = [
     { name = "regex", specifier = ">=2025.10.22" },
     { name = "rich", specifier = ">=14.0.0" },
     { name = "sentence-transformers", specifier = ">=5.2.0" },
-    { name = "spacy", specifier = ">=3.8.10" },
+    { name = "spacy", specifier = ">=3.8.16" },
     { name = "typer", specifier = ">=0.20.0" },
 ]
 

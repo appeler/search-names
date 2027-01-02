@@ -36,7 +36,7 @@ dependencies = [
     "parsernaam>=0.3.0",
     "numpy>=2.3.3",
     "pandas>=3.0.0",
-    "spacy>=3.8.10",
+    "spacy>=3.8.16",
     "sentence-transformers>=5.2.0",
 ]
 
