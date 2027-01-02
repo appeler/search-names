@@ -9,7 +9,8 @@
 
 - Results from `search_names` get ordinary file permissions. They were readable
   only by their owner. A run that fails partway leaves its finished rows in
-  `<output>.partial`.
+  `<output>.partial`. Move that file before retrying. The search refuses to
+  overwrite an existing partial file, even if it is the input corpus.
 
 ## [0.8.0] - 2026-12-01
 

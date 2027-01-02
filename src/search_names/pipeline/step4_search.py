@@ -166,7 +166,7 @@ def search_names(
     total_matches = 0
     # A failed run leaves the last complete output alone and its own rows here.
     partial_path = output_path.with_name(output_path.name + ".partial")
-    with partial_path.open("w", encoding="utf-8", newline="") as output_stream:
+    with partial_path.open("x", encoding="utf-8", newline="") as output_stream:
         writer = csv.writer(output_stream)
         writer.writerow(output_header)
 
