@@ -7,7 +7,8 @@ from rich import print as rprint
 from rich.console import Console
 from rich.progress import Progress
 
-from .enhanced_name_parser import ParserType
+# Typer resolves this annotation when it registers CLI options.
+from .enhanced_name_parser import ParserType  # noqa: TC001
 from .logging_config import get_logger, setup_logging
 from .merge_results import merge_results as merge_results_func
 from .pipeline import augment_names, clean_names, preprocess_names, search_names

@@ -2,12 +2,15 @@
 
 import csv
 import gzip
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from search_names.engines import SearchEngine
 from search_names.pipeline.step4_search import load_names_file, search_names
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _write_corpus(path: Path) -> None:

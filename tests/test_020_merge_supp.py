@@ -1,9 +1,12 @@
 """Tests for deterministic prefix and nickname augmentation."""
 
 import csv
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from search_names import augment_names
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_augment_names_loads_prefixes_and_nicknames(tmp_path: Path) -> None:

@@ -1,12 +1,15 @@
 """End-to-end tests for the supported CLI commands."""
 
 import csv
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from typer.testing import CliRunner
 
 from search_names import __version__
 from search_names.cli import app
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 runner = CliRunner()
 

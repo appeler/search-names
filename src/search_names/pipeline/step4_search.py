@@ -3,12 +3,14 @@
 import csv
 import gzip
 import multiprocessing as mp
-from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, TextIO
+from typing import TYPE_CHECKING, Any, TextIO
 
 from .._csv import allow_large_fields
 from ..engines import RESULT_FIELDS, FuzzyRule, SearchEngine
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 DEFAULT_OUTPUT_FILE = "search_results.csv"
 DEFAULT_TEXT_COLUMN = "text"

@@ -1,6 +1,6 @@
 """Validated result types used by the NLP components."""
 
-from typing import Any, Literal
+from typing import Any, Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -14,7 +14,7 @@ class EntityMention(BaseModel):
     end: int = Field(ge=0)
 
     @model_validator(mode="after")
-    def validate_positions(self) -> "EntityMention":
+    def validate_positions(self) -> Self:
         """Require a nonempty, forward character span."""
         if self.end <= self.start:
             raise ValueError("end position must be greater than start position")
